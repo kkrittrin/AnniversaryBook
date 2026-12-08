@@ -1,1 +1,10 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --bg: #0d2a4a;
+  --line: #cfe6ff;
+  --faint: rgba(207, 230, 255, .2);
+  --accent: #ff9bb8;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--bg); color: var(--line); }
+body { font-family: 'Mali', sans-serif; padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0); }
+button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

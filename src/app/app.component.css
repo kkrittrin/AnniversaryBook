@@ -1,0 +1,154 @@
+@import url('https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Noto+Serif+Thai:wght@400;700&display=swap');
+:host { display: block; min-height: 100vh;
+  --bg: #f8f2e9;                    /* กระดาษครีม */
+  --line: #8f7466;                  /* เส้นน้ำตาลอมเทา */
+  --accent: #c9a199;                /* ชมพูโรสนวล (หัวใจ) */
+  --faint: rgba(143, 116, 102, .35);
+  --ink: #4a3d38;                   /* สีตัวอักษร */
+  --blush: rgba(226, 190, 182, .85);
+  --sage: rgba(186, 193, 163, .85);
+  background: #ebe4d9; color: var(--ink); }
+
+
+/* ซ่อนตัวเล่นเพลง YouTube: เกือบโปร่งใสแต่ยังอยู่ในจอ (เบราว์เซอร์มือถือ/Safari จะไม่หยุดเล่น) */
+.yt { position: fixed; right: 0; bottom: 0; width: 200px; height: 200px; opacity: .01; pointer-events: none; z-index: 0; overflow: hidden; }
+.yt iframe { width: 200px; height: 200px; border: 0; }
+
+/* ===== ฉากหลัง ===== */
+.rain { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 0; }
+.drop { position: absolute; bottom: -40px; color: var(--accent); opacity: 0; animation: rise linear infinite; }
+@keyframes rise {
+  0% { transform: translateY(0) rotate(-8deg); opacity: 0; }
+  10%, 90% { opacity: .5; }
+  100% { transform: translateY(-110vh) rotate(10deg); opacity: 0; }
+}
+
+/* ===== หัวใจเส้นขอบ ===== */
+.h { display: block; fill: none; stroke: currentColor; stroke-width: 1.2; stroke-linejoin: round; stroke-linecap: round; }
+.fill { width: 100%; }
+.big { width: 250px; color: var(--accent); margin-top: .6rem; transform: translateY(-14px);}
+.ph { width: 44px; }
+.bigheart { width: 62%; color: var(--accent); margin: .6rem 0 1rem; }
+.pending path { stroke-dasharray: 1; stroke-dashoffset: 1; }
+.go path { animation: draw 2.4s .7s ease forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* ===== เวที + สมุด ===== */
+.stage { position: relative; z-index: 1; min-height: 100vh; display: grid; place-content: center; justify-items: center;
+         gap: 2.5rem; padding: 2rem 1rem; overflow-x: hidden; --w: min(42vw, 440px, 52vh); }
+
+.slide { transition: transform .9s cubic-bezier(.4, .1, .2, 1); }
+.slide.at-start { transform: translateX(calc(var(--w) * -0.5)); }
+.slide.at-end   { transform: translateX(calc(var(--w) * 0.5)); }
+
+.book { position: relative; width: calc(var(--w) * 2); height: calc(var(--w) * 1.4); perspective: 2400px; }
+.leaf { position: absolute; top: 0; left: 50%; width: 50%; height: 100%;  
+        transform-origin: left center; transform-style: preserve-3d;
+        transition: transform .9s cubic-bezier(.4, .1, .2, 1);}  /* สลับ z-index ตอนแผ่นตั้งฉากพอดี (~ครึ่งทาง) */
+.leaf.turned { transform: rotateY(-180deg);
+               transition: transform .9s cubic-bezier(.4, .1, .2, 1), z-index 0s .9s; }
+
+/* ทุกหน้าเป็นเส้นขอบล้วน (outline) พื้นสีเดียวกับฉากหลังไว้บังหน้าที่อยู่ข้างล่าง */
+.face { position: absolute; inset: 0; backface-visibility: hidden; cursor: pointer;
+        padding: 2.2rem 1.6rem 1.6rem; background-color: #f6efe6;
+        background-image: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%20400%20560'%3E%3Cdefs%3E%3Cfilter%20id='t'%20x='-10%25'%20y='-10%25'%20width='120%25'%20height='120%25'%3E%3CfeTurbulence%20type='fractalNoise'%20baseFrequency='.035'%20numOctaves='3'%20seed='4'%20result='n'/%3E%3CfeDisplacementMap%20in='SourceGraphic'%20in2='n'%20scale='9'/%3E%3C/filter%3E%3ClinearGradient%20id='p'%20x1='0'%20y1='0'%20x2='1'%20y2='1'%3E%3Cstop%20offset='0'%20stop-color='%23e6c8c0'/%3E%3Cstop%20offset='1'%20stop-color='%23dcb8ae'/%3E%3C/linearGradient%3E%3ClinearGradient%20id='s'%20x1='1'%20y1='1'%20x2='0'%20y2='0'%3E%3Cstop%20offset='0'%20stop-color='%23b9bfa5'/%3E%3Cstop%20offset='1'%20stop-color='%23cdd1bb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath%20filter='url(%23t)'%20fill='url(%23p)'%20d='M-12%20-12H130C136%2040%20120%2078%2098%20108C72%20146%2036%20180%20-12%20262Z'/%3E%3Cpath%20filter='url(%23t)'%20fill='url(%23s)'%20d='M412%20340C372%20354%20326%20380%20294%20434C266%20480%20232%20524%20202%20572H412Z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat; background-position: center; background-size: cover;
+        border: 1px solid var(--faint); border-radius: 2px 10px 10px 2px; overflow: hidden;
+        box-shadow: 0 2px 8px rgba(110, 85, 70, .06); }
+.face.back { transform: rotateY(180deg); border-radius: 10px 2px 2px 10px; }
+.face::after { content: ''; position: absolute; inset: 9px; border: 1px solid rgba(184,159,142,.7);
+               border-radius: 2px 7px 7px 2px; pointer-events: none; }
+.face.back::after { border-radius: 7px 2px 2px 7px; }
+.face:has(.cover) { cursor: default; }
+.face:has(.photo) { padding: 1.3rem 1.1rem; }
+.front::before, .back::before { content: ''; position: absolute; top: 0; bottom: 0; width: 3px;
+                                border-inline: 1px solid var(--faint); }
+.front::before { left: 0; } .back::before { right: 0; }
+
+h2 { margin: 0; font: 400 1.4rem/1.4 'Noto Serif Thai', serif; letter-spacing: .02em; }
+p { margin: 0; line-height: 30px; font-size: .98rem; }
+
+/* ===== ปก + login ===== */
+.face:has(.cover.end) { cursor: pointer; }
+.cover.end .cheart { width: 62px; }
+.cover.end .thanks { margin: .4rem 0 0; font-size: min(1.3rem, 6cqw); }
+.cover.end .thanks span { display: block; font-size: min(2.6rem, 11cqw); line-height: 1.3; }
+.cover.end .divider { margin: .9rem 0 0; }
+.face:has(.cover) { background-image: none; background-color: #f6efe6; padding: 2.4rem 2.2rem 2rem; }
+.face:has(.cover)::after { display: none; }
+.cover { container-type: inline-size; position: relative; height: 100%; text-align: center; display: flex; flex-direction: column;
+         align-items: center; justify-content: center; }
+.cover > :not(.deco) { position: relative; z-index: 1; }
+.deco { position: absolute; inset: -2.4rem -2.2rem -2rem; width: calc(100% + 4.4rem); height: calc(100% + 4.4rem); pointer-events: none; }
+.deco .frame-l path { fill: none; stroke: #b89f8e; stroke-width: .8; stroke-linecap: round; }
+.deco .dots circle { fill: #b89f8e; }
+.deco .sprig path { fill: none; stroke: #a58d7d; stroke-width: .8; stroke-linecap: round; }
+.deco .sprig ellipse { fill: #b8a594; opacity: .85; }
+.deco .stems path { fill: none; stroke: #8a7a5f; stroke-width: .9; stroke-linecap: round; }
+.deco .stems .tw { stroke-width: .6; }
+.deco .gf circle { fill: #fffdf9; stroke: #d9cdbd; stroke-width: .35; }
+.deco .gf .gc { fill: #c9b08e; stroke: none; }
+.deco .st2 { fill: none; stroke: #7a7a5e; stroke-width: 1.3; stroke-linecap: round; }
+.deco .pst { fill: none; stroke: #8a8467; stroke-width: .7; stroke-linecap: round; }
+.deco .rib { fill: none; stroke: rgba(255,255,255,.3); stroke-width: .6; }
+
+.cheart { width: 46px; color: #c9a29a; margin-bottom: .5rem; }
+.outline-text { margin: 0; font-family: 'Pinyon Script', cursive; font-weight: 400; font-size: min(3.4rem, 15cqw); line-height: 1.15; color: #3f3330; }
+.sub { margin: .2rem 0 0; font: 400 min(.82rem, 3.8cqw)/1.6 'Noto Serif Thai', serif; letter-spacing: .14em; color: #5b4a43; }
+.divider { display: flex; align-items: center; gap: .6rem; width: 62%; margin: .9rem 0 1rem; }
+.divider i { flex: 1; height: 1px; background: #b89f8e; }
+.dh { width: 14px; color: #c9a29a; }
+.names { margin-top: 1.1rem; font: 400 1rem/1.5 'Noto Serif Thai', serif; color: #6b5a52; letter-spacing: .1em; padding-left: .6em;}
+.login { width: 68%; display: grid; gap: .6rem; margin-top: 0; }
+.login input, .login button { box-sizing: border-box; }
+.login input { font: inherit; font-size: .9rem; color: var(--ink); background: rgba(255,255,255,.45);
+               border: 1px solid var(--line); border-radius: 999px; padding: .55rem 1rem; width: 100%; text-align: center; }
+.login input::placeholder { color: rgba(143, 116, 102, .6); }
+.login input:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-color: var(--accent); }
+.login button { font: inherit; font-size: .9rem; color: #a9786f; background: transparent; cursor: pointer;
+                border: 1px solid var(--accent); border-radius: 999px; padding: .55rem 1rem; transition: box-shadow .2s; }
+.login button:hover { box-shadow: 0 0 0 3px var(--faint); }
+.login button:focus-visible { outline: 2px solid var(--line); outline-offset: 3px; }
+.err { min-height: 1.2em; margin: 0; font-size: .75rem; line-height: 1.3; color: #b2685f; }
+.shake { animation: shake .4s; }
+@keyframes shake { 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+/* ===== หน้ารูป ===== */
+.bare { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+.frame { position: relative; width: 100%; height: 100%; border: 1px solid var(--line); background: rgba(255,255,255,.35); display: grid; place-items: center;
+         cursor: pointer; overflow: hidden; color: var(--faint); transition: color .2s, border-color .2s; }
+.frame:hover { color: var(--accent); border-color: var(--accent); }
+.frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.frame input { display: none; }
+
+/* ===== หน้าสุดท้าย ===== */
+.thanks { text-align: center; line-height: 1.7; }
+.thanks span { color: #b9857b; white-space: nowrap; font: 400 2rem 'Pinyon Script', cursive; }
+
+/* ===== ปุ่มพลิก + ปุ่มเพลง ===== */
+.controls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.5rem; font-size: .95rem; }
+.controls button { font: inherit; color: var(--line); background: transparent; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 999px; padding: .5rem 1.3rem; transition: border-color .2s, color .2s; }
+.controls button:hover:not(:disabled) { border-color: var(--accent); color: var(--accent); }
+.controls button:disabled { opacity: .35; cursor: default; }
+
+@media (max-width: 640px) {
+  .stage { --w: 42vw; }
+  .book { height: calc(var(--w) * 1.75); }
+  .face { padding: 1.4rem .9rem .9rem; }
+  h2 { font-size: 1.05rem; }
+  .big, .names, .cheart, .sub, .divider { display: none; }
+  .cover.end .thanks { font-size: .8rem; }
+  .cover.end .thanks span { font-size: 1.2rem; }
+  .outline-text { font-size: 1.15rem; margin: .2rem 0 .3rem; }
+  .face:has(.cover) { padding: 1.4rem .9rem .9rem; }
+  .deco { inset: -1.4rem -.9rem -.9rem; width: calc(100% + 1.8rem); height: calc(100% + 2.3rem); }
+  .login { width: 100%; }
+  .login { gap: .4rem; margin-top: .4rem; }
+  .login input, .login button { font-size: .72rem; padding: .4rem .5rem; }
+  .err { font-size: .62rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .leaf, .leaf.turned, .slide { transition: none; } .rain { display: none; } .shake { animation: none; }
+  .pending path { stroke-dashoffset: 0; } .go path { animation: none; }
+}
